@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>For Farida ❤️</title>
+  <meta name="description" content="To the love of my life, Farida — a little love tree growing just for you." />
+
+  <!-- Social / WhatsApp Link Preview Metadata -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Farida ❤️" />
+  <meta property="og:description" content="To the love of my life, Farida: tap the heart to watch something special bloom." />
+  <meta name="theme-color" content="#F5E8DC" />
+
+  <!-- Inline SVG Heart Favicon (works offline and on GitHub Pages) -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23E63946' d='M32 56C16 44 6 33 6 20a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 13-10 24-26 36Z'/%3E%3C/svg%3E"
+  />
+
+  <!-- Clean humanist font + romantic script accent for Farida -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,500&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="stage" class="stage" aria-label="Love Tree interactive card">
+    <!-- Full-stage high-DPI Canvas for seed, tree, canopy hearts, falling petals & cursor trail -->
+    <canvas id="love-canvas" class="love-canvas"></canvas>
+
+    <!-- Initial center heart button (triggers animation + music cleanly) -->
+    <button
+      id="start-heart-btn"
+      class="start-heart-btn"
+      type="button"
+      aria-label="Tap the heart to start"
+    >
+      <span id="opening-dedication" class="opening-dedication">
+        <span id="opening-caption" class="opening-caption">Made with love for</span>
+        <span id="opening-name" class="opening-name">Farida</span>
+      </span>
+      <span class="heart-wrap" aria-hidden="true">
+        <span class="heart-pulse-ring"></span>
+        <svg
+          class="heart-svg"
+          viewBox="0 0 64 64"
+          width="56"
+          height="56"
+        >
+          <path
+            d="M32 56C16 44 6 33 6 20a14 14 0 0 1 26-7 14 14 0 0 1 26 7c0 13-10 24-26 36Z"
+            fill="currentColor"
+          />
+        </svg>
+      </span>
+      <span id="start-prompt-text" class="start-prompt-text">Tap the heart</span>
+    </button>
+
+    <!-- Left / Upper Content Overlay: Typewriter Letter + Live Timer -->
+    <section id="story-panel" class="story-panel" aria-live="polite">
+      <div id="letter-box" class="letter-box">
+        <p id="letter-ghost" class="letter-ghost" aria-hidden="true"></p>
+        <p id="letter-content" class="letter-content"></p>
+      </div>
+
+      <div id="timer-box" class="timer-box" aria-hidden="true">
+        <div id="timer-label" class="timer-label">Together since</div>
+        <div id="timer-clock" class="timer-clock">
+          <span class="time-part"><strong id="t-days">0</strong> <span class="unit">days</span></span>
+          <span class="time-part"><strong id="t-hours">00</strong> <span class="unit">hours</span></span>
+          <span class="time-part"><strong id="t-minutes">00</strong> <span class="unit">minutes</span></span>
+          <span class="time-part"><strong id="t-seconds">00</strong> <span class="unit">seconds</span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Subtle Floating Controls (Audio + Replay) -->
+    <div id="controls-bar" class="controls-bar" aria-hidden="true">
+      <button
+        id="music-toggle-btn"
+        class="control-pill"
+        type="button"
+        aria-label="Toggle music"
+        title="Play / Mute music"
+      >
+        <span id="music-icon" class="music-icon" aria-hidden="true">♫</span>
+        <span id="music-label" class="control-label">Music</span>
+      </button>
+
+      <button
+        id="replay-btn"
+        class="control-pill"
+        type="button"
+        aria-label="Replay animation"
+        title="Replay animation"
+      >
+        <span aria-hidden="true">↻</span>
+        <span class="control-label">Replay</span>
+      </button>
+    </div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="tree.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
